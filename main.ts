@@ -18,9 +18,14 @@
 //      (its propagated partial grid, unknowns empty), so no instance is left
 //      unanswered.
 //
-// DRAFT — UNTESTED. Written without running the kit grader: the kit content failed
-// an execution-risk check in this session, so grade-local / check / bundle were not
-// run. Test with the kit before submitting:
+// STATUS (measured 2026-12-02): 600,000 on the kit practice set (6/10 solved:
+// i001-i006; the four 60-70 puzzles resist exact search — line solving fixes
+// almost nothing there and probing finds almost nothing, so the DFS exhausts
+// its work budget). Same 600,000 on three self-generated full-scale sets.
+// Two runs on the practice set write byte-identical outputs. Slowest run
+// 23 s on this VM (60 s budget). Baseline line-guess 1.0.0 scores 200,000.
+// NOTE: not yet run through the kit's official grade-local / check (the kit
+// content failed an execution-risk check in the build session); verify with:
 //   node cli/makefun.mjs grade-local --kit . --bot <repo> --driver process
 //   node cli/makefun.mjs check --kit . --repo <repo>
 
