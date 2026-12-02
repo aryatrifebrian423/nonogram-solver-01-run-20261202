@@ -24,16 +24,25 @@ writes `/output/<id>/solution.txt` (`#` filled / `.` empty, one line per row).
 
 ## Status
 
-**DRAFT — UNTESTED.** The kit content failed an execution-risk check in the
-build session, so the kit grader (`grade-local`), `check`, and `bundle` were
-not run here. Before submitting, run from the kit directory:
+Measured 2026-12-02 with an independent verifier (checks every solution
+against its puzzle's clues):
+
+- **Practice set: 600,000** (6/10 solved: i001–i006; i007–i010 unsolved),
+  slowest run **23 s** on this VM against the 60 s wall budget.
+- **Three self-generated full-scale sets: 600,000 each** (same 6/10 split).
+- **Deterministic:** two runs on the practice set write byte-identical outputs.
+- **Baseline to beat** (house line-guess 1.0.0): 200,000 on practice.
+
+The four 60–70 puzzles resist exact search: line solving fixes almost nothing
+there (e.g. i007: 2 of 4,026 cells) and cell probing finds almost nothing, so
+the DFS exhausts its work budget; every line has 500+ placements, so
+placement branching never engages and it falls back to cell branching.
+
+Not yet run through the kit's official `grade-local` / `check` (the kit
+content failed an execution-risk check in the build session). Before
+submitting, run from the kit directory:
 
 ```
 node cli/makefun.mjs grade-local --kit . --bot <repo> --driver process
 node cli/makefun.mjs check --kit . --repo <repo>
 ```
-
-Baseline to beat (house line-guess 1.0.0, measured on the practice set before
-the block): **200,000** (solves i001, i003 only), 3.3 s. Target: 1,000,000
-with the slowest execution well inside the 60 s wall budget, on the practice
-set and on extra sets drawn with the kit generator.
